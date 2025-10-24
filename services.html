@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Services | Yummyy Ice Cream</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff0f5;
+      color: #333;
+    }
+
+    /* Animation Styles */
+    .animate {
+      opacity: 0;
+      transition: all 0.8s ease;
+    }
+    .in-view {
+      opacity: 1;
+      transform: none !important;
+    }
+    .slide-left {
+      transform: translateX(-50px);
+    }
+    .slide-right {
+      transform: translateX(50px);
+    }
+    .slide-up {
+      transform: translateY(40px);
+    }
+    .zoom-in {
+      transform: scale(0.8);
+    }
+    .delay-1 { transition-delay: 0.2s; }
+    .delay-2 { transition-delay: 0.4s; }
+    .delay-3 { transition-delay: 0.6s; }
+    .delay-4 { transition-delay: 0.8s; }
+    .delay-5 { transition-delay: 1s; }
+    .delay-6 { transition-delay: 1.2s; }
+
+    /* Navbar */
+    .navbar {
+      background: crimson;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 32px;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: yellow;
+    }
+
+    /* Services Section */
+    .services-section {
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .services-section h1 {
+      font-size: 48px;
+      color: crimson;
+      margin-bottom: 30px;
+    }
+
+    .services-section p {
+      max-width: 700px;
+      margin: auto;
+      font-size: 18px;
+      color: #555;
+      margin-bottom: 50px;
+    }
+
+    .service-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      color: crimson;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 16px;
+      color: #444;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #222;
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 60px;
+    }
+
+    footer a {
+      color: pink;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar animate slide-left delay-1">
+    <div class="logo">YummyyIcecream</div>
+    <ul class="nav-links">
+      <li><a href="/homep.html">Home</a></li>
+      <li><a href="/about.html">About</a></li>
+      <li><a href="/services.html">Services</a></li>
+    </ul>
+  </nav>
+
+  <!-- Services Section -->
+  <section class="services-section">
+    <h1 class="animate slide-right delay-1">Our Sweet Services</h1>
+    <p class="animate slide-left delay-2">
+      Discover how Yummyy Ice Cream adds joy to every moment, whether it’s your party, business event, or a cozy night at home.
+    </p>
+
+    <div class="service-cards">
+      <div class="card animate zoom-in delay-1">
+        <h3>🍦 Ice Cream Catering</h3>
+        <p>We roll up with our mobile ice cream truck to delight guests at weddings, parties, and corporate events.</p>
+      </div>
+      <div class="card animate zoom-in delay-2">
+        <h3>🍨 Custom Flavors</h3>
+        <p>Create your own blend! Choose from vegan, keto, sugar-free, and premium mix-ins for a tailored treat.</p>
+      </div>
+      <div class="card animate zoom-in delay-3">
+        <h3>📦 Subscription Boxes</h3>
+        <p>Get seasonal flavors delivered monthly. Great as gifts or just a tasty surprise for yourself.</p>
+      </div>
+      <div class="card animate zoom-in delay-4">
+        <h3>🏪 In-Shop Experience</h3>
+        <p>Visit our store for DIY sundae stations, limited-time flavors, and a warm scoop of happiness.</p>
+      </div>
+      <div class="card animate zoom-in delay-5">
+        <h3>🚚 Ice Cream Delivery</h3>
+        <p>Order your favorite flavors online and enjoy cold, creamy goodness right at your doorstep.</p>
+      </div>
+      <div class="card animate zoom-in delay-6">
+        <h3>🎓 Workshops & Events</h3>
+        <p>Join fun events like “Make Your Own Flavor” classes and learn about ice cream science & history.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="animate slide-up delay-2">
+    <p>&copy; 2025 YummyyIcecream. All Rights Reserved.</p>
+    <p>
+      <a href="/privecy.html">Privacy Policy</a> |
+      <a href="/terms.html">Terms of Service</a> |
+      <a href="/contect.html">Contact</a>
+    </p>
+  </footer>
+
+  <!-- Animation Script -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.animate').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>

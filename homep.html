@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Welcome | Yummyy Ice Cream</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff0f5;
+      color: #333;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* Animation */
+    .animate {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-1 { transition-delay: 0.3s; }
+    .delay-2 { transition-delay: 0.6s; }
+    .delay-3 { transition-delay: 0.9s; }
+    .delay-4 { transition-delay: 1.2s; }
+
+    /* Navbar */
+    .navbar {
+      background: crimson;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 32px;
+      font-weight: bold;
+      font-family: 'Georgia', serif;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: white;
+      font-weight: bold;
+      transition: 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: yellow;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      background-color: black;
+      color: white;
+      padding: 8px 18px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #444;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(to right, rgba(220, 20, 60, 0.7), rgba(255, 240, 245, 0.9)),
+                  url('https://images.unsplash.com/photo-1589712186425-ec3e1391766b?auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 130px 20px;
+    }
+
+    .hero h1 {
+      font-size: 60px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 22px;
+      max-width: 700px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+
+    .cta-btn {
+      background-color: gold;
+      color: crimson;
+      padding: 14px 30px;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+    }
+
+    .cta-btn:hover {
+      background-color: darkorange;
+      color: white;
+    }
+
+    /* Section Title */
+    .section-title {
+      text-align: center;
+      font-size: 40px;
+      margin: 60px 0 30px;
+      color: crimson;
+    }
+
+    /* Flavor Cards */
+    .flavor-prices {
+      max-width: 1100px;
+      margin: 0 auto 80px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 30px;
+      padding: 0 20px;
+    }
+
+    .flavor-card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .flavor-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .flavor-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-bottom: 3px solid crimson;
+    }
+
+    .flavor-info {
+      padding: 15px 10px;
+    }
+
+    .flavor-name {
+      font-size: 20px;
+      font-weight: bold;
+      color: crimson;
+    }
+
+    .flavor-price {
+      font-size: 18px;
+      color: #444;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(to right, crimson, #8b0000);
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 60px;
+    }
+
+    footer a {
+      color: #ffd1dc;
+      margin: 0 10px;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .btn-group {
+        margin-top: 10px;
+      }
+
+      .hero h1 {
+        font-size: 40px;
+      }
+
+      .hero p {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar animate delay-1">
+    <div class="logo">YummyyIcecream</div>
+    <ul class="nav-links">
+      <li><a href="/homep.html">Home</a></li>
+      <li><a href="/about.html">About</a></li>
+      <li><a href="/services.html">Services</a></li>
+    </ul>
+    <div class="btn-group">
+      <a href="/signup.html" class="btn">Sign Up</a>
+      <a href="/signin.html" class="btn">Sign In</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero animate delay-1">
+    <h1 class="animate delay-2">Welcome to Yummyy Ice Cream</h1>
+    <p class="animate delay-3">Where flavor meets fun. Freshly crafted ice creams just for you – always natural, always joyful.</p>
+    <a href="/signup.html" class="cta-btn animate delay-4">Join Us Now</a>
+  </section>
+
+  <!-- Flavors & Prices -->
+  <h2 class="section-title animate delay-1">Flavors & Prices</h2>
+  <div class="flavor-prices">
+    <div class="flavor-card animate delay-1">
+      <img src="https://parade.com/.image/c_limit%2Ccs_srgb%2Cq_auto:good%2Cw_400/MTkwNTgxMzcyNzU4NjY1MDg0/strawberry-ice-cream.webp" alt="Strawberry">
+      <div class="flavor-info">
+        <div class="flavor-name">Strawberry Bliss</div>
+        <div class="flavor-price">$4.50 / scoop</div>
+      </div>
+    </div>
+    <div class="flavor-card animate delay-2">
+      <img src="https://parade.com/.image/c_limit%2Ccs_srgb%2Cq_auto:good%2Cw_400/MTkwNTgxMzcyNzYxMjg2NTI0/butter-pecan-ice-cream.webp" alt="Butter Pecan">
+      <div class="flavor-info">
+        <div class="flavor-name">Butter Pecan Delight</div>
+        <div class="flavor-price">$5.00 / scoop</div>
+      </div>
+    </div>
+    <div class="flavor-card animate delay-3">
+      <img src="https://parade.com/.image/c_limit%2Ccs_srgb%2Cq_auto:good%2Cw_400/MTkwNTgxMzcyNzYzMTg3MDY4/chocolate-ice-cream.webp" alt="Chocolate">
+      <div class="flavor-info">
+        <div class="flavor-name">Classic Chocolate</div>
+        <div class="flavor-price">$4.75 / scoop</div>
+      </div>
+    </div>
+    <div class="flavor-card animate delay-4">
+      <img src="https://parade.com/.image/c_limit%2Ccs_srgb%2Cq_auto:good%2Cw_400/MTkwNTgxMzcyMjIzNDMyNTcy/vanilla-raspberry-or-strawberry-ripple.webp" alt="Vanilla Raspberry">
+      <div class="flavor-info">
+        <div class="flavor-name">Vanilla Raspberry Ripple</div>
+        <div class="flavor-price">$4.80 / scoop</div>
+      </div>
+    </div>
+    <div class="flavor-card animate delay-1">
+      <img src="https://parade.com/.image/c_limit%2Ccs_srgb%2Cq_auto:good%2Cw_400/MTkwNTgxMzcyNDkwOTUwNTI0/chocolate-chip.webp" alt="Choco Chip">
+      <div class="flavor-info">
+        <div class="flavor-name">Chocolate Chip Crunch</div>
+        <div class="flavor-price">$5.10 / scoop</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="animate delay-2">
+    <p>&copy; 2025 YummyyIcecream. All Rights Reserved.</p>
+    <p>
+      <a href="/privecy.html">Privacy Policy</a> |
+      <a href="/terms.html">Terms</a> |
+      <a href="/contect.html">Contact Us</a>
+    </p>
+  </footer>
+
+  <!-- Scroll Animation Script -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.animate').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

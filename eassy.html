@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Read More | Yummyy Ice Cream</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff0f5;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    /* Animation Base */
+    .animate {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s ease;
+    }
+
+    .in-view {
+      opacity: 1;
+      transform: none !important;
+    }
+
+    .slide-left { transform: translateX(-60px); }
+    .slide-right { transform: translateX(60px); }
+    .slide-up { transform: translateY(40px); }
+    .zoom-in { transform: scale(0.8); }
+
+    .delay-1 { transition-delay: 0.2s; }
+    .delay-2 { transition-delay: 0.4s; }
+    .delay-3 { transition-delay: 0.6s; }
+    .delay-4 { transition-delay: 0.8s; }
+
+    /* Navbar */
+    .navbar {
+      background: crimson;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+    }
+
+    .logo {
+      font-size: 32px;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: yellow;
+    }
+
+    /* Content */
+    .content {
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 0 20px;
+      line-height: 1.8;
+    }
+
+    .content h1 {
+      text-align: center;
+      color: crimson;
+      margin-bottom: 30px;
+      font-size: 42px;
+    }
+
+    .content p {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .highlight {
+      font-weight: bold;
+      color: darkred;
+    }
+
+    .image-block {
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    .image-block img {
+      max-width: 90%;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    /* Footer */
+    footer {
+      background-color: #222;
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 60px;
+    }
+
+    footer a {
+      color: pink;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar animate slide-left delay-1">
+    <div class="logo">YummyyIcecream</div>
+    <ul class="nav-links">
+      <li><a href="/homep.html">Home</a></li>
+      <li><a href="/about.html">About</a></li>
+      <li><a href="/services.html">Services</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <section class="content">
+    <h1 class="animate slide-right delay-1">More About Our Journey</h1>
+
+    <p class="animate zoom-in delay-1">
+      At <span class="highlight">Yummyy Ice Cream</span>, our story began with a simple dream: to create the most delightful ice cream experience imaginable.
+      From humble beginnings as a family-run cart, we've grown into a beloved community favorite known for flavor, creativity, and care.
+    </p>
+    <p class="animate zoom-in delay-2">
+      Every scoop we serve is hand-crafted with fresh, local ingredients and a whole lot of love.
+      Whether you're a fan of the classics like chocolate and vanilla, or you're feeling adventurous with mango chili or lavender honey, we’ve got something just for you.
+    </p>
+    <p class="animate zoom-in delay-3">
+      What sets us apart? It’s our commitment to <span class="highlight">quality, inclusivity, and joy</span>.
+      We cater to every taste and lifestyle with vegan, dairy-free, and sugar-free options. Because we believe everyone deserves a treat.
+    </p>
+    <p class="animate zoom-in delay-4">
+      As we look to the future, we’re expanding our reach through mobile catering, delivery boxes, and community events.
+      You’ll find us popping up at local markets, festivals, and of course, serving smiles in our scoop shop.
+    </p>
+    <p class="animate zoom-in delay-4">
+      So thank you for being a part of our journey. Here’s to more flavors, more memories, and more moments made sweet with Yummyy Ice Cream.
+    </p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="animate slide-up delay-2">
+    <p>&copy; 2025 YummyyIcecream. All Rights Reserved.</p>
+    <p>
+      <a href="/privecy.html">Privacy Policy</a> |
+      <a href="/terms.html">Terms of Service</a> |
+      <a href="/contect.html">Contact</a>
+    </p>
+  </footer>
+
+  <!-- Scroll Animation Script -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.animate').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
